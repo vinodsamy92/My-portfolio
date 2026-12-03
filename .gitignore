@@ -1,2 +1,26 @@
+# dependencies
 node_modules
-config
+
+# next
+.next
+out
+.vercel
+
+# env
+.env
+.env*.local
+
+# tests and reports
+coverage
+playwright-report
+test-results
+blob-report
+.lighthouseci
+
+# misc
+.DS_Store
+*.log
+*.tsbuildinfo
+.idea
+.vscode/*
+!.vscode/extensions.json

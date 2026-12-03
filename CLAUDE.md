@@ -2,68 +2,40 @@
 
 ## Project overview
 
-Single-page personal portfolio for Vinoth Periyasamy — fullstack developer and software engineer. Built with a premium dark theme, warm accent palette, and scroll-driven animations.
+Portfolio for Vinoth Periyasamy, senior software engineer. Next.js App Router, TypeScript, Tailwind CSS v4. One theme: Drafting Table (paper and midnight ink), with a plain view.
+
+The home page offers three paths: `/hire`, `/build`, and `/read`. Design notes are MDX RFCs. Ask (`/ask` and the home) answers only from those notes.
 
 ## Tech stack
 
-- **Framework:** React 19 (via Vite 8)
-- **Animations:** Framer Motion
-- **Icons:** React Icons (Feather, Heroicons, Simple Icons)
-- **Fonts:** Outfit (sans-serif) + Source Serif 4 (serif)
-- **Styling:** Vanilla CSS (no preprocessor, no Tailwind)
-
-## Project structure
-
-```
-personal-portfolio/
-├── index.html              # Entry HTML with meta tags and font loading
-├── vite.config.js          # Vite configuration
-├── package.json
-├── public/
-│   └── favicon.svg         # Branded "V" favicon
-└── src/
-    ├── main.jsx            # React entry point
-    ├── App.jsx             # Root component composing all sections
-    ├── App.css             # All component styles (single stylesheet)
-    ├── index.css           # CSS variables, resets, global styles
-    ├── assets/             # Profile photo and project images
-    └── components/
-        ├── Navbar.jsx      # Fixed nav with scroll effect + mobile menu
-        ├── Hero.jsx        # Hero section with profile image
-        ├── About.jsx       # Three-card service overview
-        ├── Work.jsx        # Filterable project gallery
-        ├── Skills.jsx      # Skills grid + experience timeline
-        ├── Testimonials.jsx # Carousel with brand logos
-        ├── Contact.jsx     # Contact form + info methods
-        └── Footer.jsx      # Footer with social links
-```
+- **Framework:** Next.js (App Router) and React 19
+- **Language:** TypeScript, strict
+- **Styling:** Tailwind CSS v4, design tokens as CSS variables
+- **Content:** MDX in `content/case-studies`
+- **Fonts:** self-hosted with `next/font` (Fraunces, Instrument Sans, JetBrains Mono)
+- **Mail:** Resend, via `app/api/contact`
+- **Ask:** BM25 in `lib/ask`, optional OpenAI-compatible generation
 
 ## Commands
 
 ```bash
-npm run dev     # Start dev server (localhost:5173)
-npm run build   # Production build to dist/
-npm run preview # Preview production build
+npm run dev          # localhost:3000
+npm run build
+npm run lint
+npm run typecheck
+npm run test         # Vitest
+npm run test:e2e     # Playwright
+npm run format
 ```
 
-## Design system
+## Content
 
-- **Background:** Off-black `#0c0c0e` with elevated surface `#141416`
-- **Accent:** Warm copper `#c8956c`
-- **Text:** Cream primary `#f0ece6`, muted grays for secondary
-- **Borders:** Subtle dark borders, accent-tinted on hover
-- **Shadows:** Tinted dark shadows, not pure black
-- **Typography:** Outfit for UI, Source Serif 4 italic for display accents
-- **Motion:** Staggered reveals, spring-based easing, scroll-triggered
+Career facts, projects, and skills live in `lib/profile.ts` and the MDX notes. Do not invent metrics, decisions, or team sizes. Unknowns stay marked `[metric TBD]`, `[decision TBD]`, or similar.
 
-## Content data
+## Theme
 
-All portfolio content (projects, skills, experience, testimonials) is hardcoded in their respective components. No CMS or backend dependency. To update content, edit the data arrays at the top of each component file.
+Tokens are in `app/globals.css`. Light and dark only. Do not add a second palette or a dark-indigo glass look.
 
-## Conventions
+## Tooling
 
-- Single CSS file (`App.css`) for all component styles — no CSS modules or SCSS
-- CSS custom properties in `index.css` for theming
-- Framer Motion for all animations
-- Semantic HTML (`nav`, `main`, `section`, `footer`)
-- Accessible: skip-link, focus-visible, aria-labels, alt text
+`.agents/` and `.claude/` are kept on purpose.
