@@ -1,0 +1,58 @@
+---
+title: Adobe Interactive Demo Builder
+slug: adobe-interactive-demo-builder
+client: Adobe
+summary: Authoring tool, mobile trigger app, and Chrome extension for interactive Adobe product demos, including simulation on a potential customer’s live site. Built across 2019, 2020, and 2021.
+role: Fullstack Developer at Intellidesign
+period: 2019–2021
+employer: Intellidesign
+stack:
+  - Web application
+  - Mobile companion
+  - Chrome extension
+order: 2
+diagram: idb
+---
+
+## Role
+
+The project notes call this Interactive Demo Builder, developed for Adobe in 2019, 2020, and 2021. It is a tool that lets Adobe create interactive demos of their products.
+
+Vinoth’s experience record lists Fullstack Developer at Intellidesign from 2019, with JavaScript and Node.js. The same repository’s earlier testimonial text, from Marco Pileri, founder of Intellidesign, says Vinoth worked for him on Interactive Demo Builder for Adobe Inc. A second note, attributed to Nishant Pitha at Adobe Experience Platform, says the engagement at Intellidesign ran for about two years. Those notes are the source for the role. They are not reprinted as live testimonials on this site.
+
+## Team
+
+The notes name Marco Pileri as the founder Vinoth worked for on this project. They do not record headcount or the rest of the team.
+
+<Placeholder>[team size TBD]</Placeholder>
+
+## Architecture
+
+Three surfaces are described, and the figure draws them as one system:
+
+- **Interactive Demo Builder**, a web app for creating the demos and showing Adobe Experience Platform capabilities.
+- **IDB Trigger Application**, a mobile companion so a customer can see the demo, with real-time synchronization called out in the later write-up.
+- **IDB Chrome extension**, described as the core of IDB. It lets Adobe partners simulate Adobe Platform capabilities on the live website of a potential customer.
+
+The mobile asset in the repository is named `cordova-adobe`. The written description says “mobile companion” and does not name the framework, so Cordova is a filename hint, not a confirmed decision.
+
+## Key decisions
+
+The notes support three product decisions, visible from the outside:
+
+1. One demo definition, authored in the builder, rather than a separate story for each surface.
+2. A mobile app for playback away from the authoring desk, with synchronization mentioned.
+3. A Chrome extension that runs against a customer’s live site, which the notes call the core of the system, rather than a sandbox only.
+
+How sync was implemented, why the extension was the core, and what was rejected are not written down.
+
+<Placeholder>
+  [decision TBD] for the internal engineering record: data model, sync mechanism, and how the
+  extension stayed isolated from the host page.
+</Placeholder>
+
+## Results
+
+<Metric label="Demos shipped, partners, or time saved" value="[metric TBD]" />
+
+The source notes describe the quality of the work in general terms and do not give a number.
