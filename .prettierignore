@@ -1,0 +1,12 @@
+.next
+next-env.d.ts
+node_modules
+.agents
+.claude
+package-lock.json
+playwright-report
+test-results
+coverage
+.lighthouseci
+public/resume.pdf
+docs/themes
