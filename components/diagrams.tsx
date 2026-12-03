@@ -155,6 +155,38 @@ const figures = {
       { d: 'M366 237 H412', delay: 'stroke-d4' },
     ] satisfies EdgeSpec[],
   },
+  protect: {
+    fig: '05',
+    title: 'Content protection surface',
+    caption:
+      'Product surface from the notes: a frontend that finds unlicensed video on large platforms. Internal services are not described. [detail TBD]',
+    nodes: [
+      {
+        id: 'platforms',
+        x: 24,
+        y: 48,
+        w: 180,
+        h: 74,
+        title: 'Platforms',
+        sub: 'YouTube and others',
+      },
+      { id: 'find', x: 250, y: 48, w: 160, h: 74, title: 'Find', sub: 'Unlicensed video' },
+      { id: 'ui', x: 450, y: 48, w: 160, h: 74, title: 'Frontend', sub: 'Review' },
+    ] satisfies NodeSpec[],
+    edges: [{ d: 'M204 85 H250' }, { d: 'M410 85 H450', delay: 'stroke-d1' }] satisfies EdgeSpec[],
+  },
+  detect: {
+    fig: '06',
+    title: 'Detection workspace surface',
+    caption:
+      'Product surface from the notes: monitoring, compliance reporting, and takedown workflow. Service boundaries are not recorded. [detail TBD]',
+    nodes: [
+      { id: 'watch', x: 24, y: 40, w: 170, h: 74, title: 'Monitor', sub: 'Authorized content' },
+      { id: 'report', x: 236, y: 40, w: 170, h: 74, title: 'Report', sub: 'Compliance' },
+      { id: 'down', x: 446, y: 40, w: 170, h: 74, title: 'Takedown', sub: 'Workflow' },
+    ] satisfies NodeSpec[],
+    edges: [{ d: 'M194 77 H236' }, { d: 'M406 77 H446', delay: 'stroke-d1' }] satisfies EdgeSpec[],
+  },
 } as const
 
 export type DiagramId = keyof typeof figures

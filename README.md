@@ -9,55 +9,26 @@ The site is a Next.js App Router application, ready to deploy on Vercel at [vino
 - Next.js (App Router) and React 19
 - TypeScript, strict mode
 - Tailwind CSS v4, with theme colors as CSS variables
-- MDX case studies (`next-mdx-remote`)
+- MDX design notes (`next-mdx-remote`)
+- Ask Vinoth: BM25 over those notes, optional OpenAI-compatible generation
 - Fonts self-hosted with `next/font`
 - Resend for the contact form
 - Vitest, Playwright, axe-core, Lighthouse CI
 - GitHub Actions: lint, format, typecheck, unit tests, build, end-to-end tests, Lighthouse
 
-## Themes
+## Theme
 
-Three sheet sets share one layout. **Drafting Table is the default.** The others are previews so a single theme can be chosen later. Remove the footer switcher after that choice if you want the control gone. The query parameter keeps working either way.
+One theme: Drafting Table. Paper `#F3EEE4`, midnight ink `#0E131C`, vermilion `#C13F16`, blueprint lines. Fraunces, Instrument Sans, and JetBrains Mono. Light and dark only. Field Ledger and Signal Bench were removed.
 
-| Theme          | Query             | Light                | Dark                   | Fonts                                     |
-| -------------- | ----------------- | -------------------- | ---------------------- | ----------------------------------------- |
-| Drafting Table | `?theme=drafting` | Paper `#F3EEE4`      | Midnight ink `#0E131C` | Fraunces, Instrument Sans, JetBrains Mono |
-| Field Ledger   | `?theme=ledger`   | Day book `#F6F1E7`   | Night book `#121614`   | Newsreader, Figtree, IBM Plex Mono        |
-| Signal Bench   | `?theme=bench`    | Shop light `#ECEAE3` | Night shift `#121418`  | Bricolage Grotesque, Public Sans, DM Mono |
+Color mode follows the system until Paper or Midnight ink is saved. A head script applies it before paint. Plain view is a second, scannable layout saved the same way.
 
-Drafting Table uses vermilion `#C13F16` as the signal and blueprint blue for diagrams. Small link text uses a deeper vermilion in light mode (`#9A3412`) and a lighter one in dark mode (`#F0A48C`) so the pairs clear WCAG AA. Diagram lines use `#7EACDE` on midnight ink for the same reason. The other themes adjust their signal and diagram shades the same way.
-
-Color mode follows the operating system until a Paper / Midnight (or the equivalent) choice is saved in `localStorage`. A short script in the document head applies the choice before paint.
-
-### Drafting Table, light
-
-![Drafting Table hero, light](docs/themes/drafting-light-hero.png)
-
-![Drafting Table case study, light](docs/themes/drafting-light-case.png)
-
-### Drafting Table, midnight ink
-
-![Drafting Table hero, dark](docs/themes/drafting-dark-hero.png)
-
-![Drafting Table case study, dark](docs/themes/drafting-dark-case.png)
-
-### Field Ledger
-
-![Field Ledger hero](docs/themes/ledger-hero.png)
-
-![Field Ledger case study](docs/themes/ledger-case.png)
-
-### Signal Bench
-
-![Signal Bench hero](docs/themes/bench-hero.png)
-
-![Signal Bench case study](docs/themes/bench-case.png)
+The home page has three paths: `/hire`, `/build`, and `/read`. Design notes are RFC-shaped. Ask answers only from those notes.
 
 ## Career years
 
 The earliest role in the repository is **Software Developer at Parallel Reality in 2018**. No month is recorded, and nothing before 2018 appears in the current site or in older commits.
 
-The hero computes full years from 1 January 2018, the earliest reading of that year. On 3 December 2026 that is **8 years**, shown as `Senior · 8+ years`. It is not shown as 9+. A start after 3 December 2018 would still be 7 years on that date. The hero says the month is not on file.
+The site computes full years from 1 January 2018, the earliest reading of that year. On 3 December 2026 that is **8 years**, shown as `Senior Software Engineer · 8+ years`. It is not shown as 9+. A start after 3 December 2018 would still be 7 years on that date.
 
 ## Setup
 
@@ -69,17 +40,17 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-| Script              | What it does                                   |
-| ------------------- | ---------------------------------------------- |
-| `npm run dev`       | Dev server                                     |
-| `npm run build`     | Production build                               |
-| `npm run start`     | Serve the production build                     |
-| `npm run lint`      | ESLint                                         |
-| `npm run format`    | Prettier                                       |
-| `npm run typecheck` | `tsc --noEmit`                                 |
-| `npm run test`      | Vitest (years, contact validation, rate limit) |
-| `npm run test:e2e`  | Playwright and axe                             |
-| `npm run lhci`      | Lighthouse CI against `next start`             |
+| Script              | What it does                                 |
+| ------------------- | -------------------------------------------- |
+| `npm run dev`       | Dev server                                   |
+| `npm run build`     | Production build                             |
+| `npm run start`     | Serve the production build                   |
+| `npm run lint`      | ESLint                                       |
+| `npm run format`    | Prettier                                     |
+| `npm run typecheck` | `tsc --noEmit`                               |
+| `npm run test`      | Vitest (years, contact, retrieval, refusals) |
+| `npm run test:e2e`  | Playwright and axe                           |
+| `npm run lhci`      | Lighthouse CI against `next start`           |
 
 End-to-end tests start `next dev` locally. In CI they run against `next start` after the build.
 
@@ -92,10 +63,19 @@ Copy `.env.example`. The contact route does not crash when these are empty. It r
 | `RESEND_API_KEY`                 | To send mail | Resend API key                                                                                                               |
 | `CONTACT_TO_EMAIL`               | To send mail | Inbox that receives messages                                                                                                 |
 | `CONTACT_FROM_EMAIL`             | No           | Verified sender. Defaults to Resend’s onboarding sender, which only delivers to the account email until a domain is verified |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | No           | Shows the Cloudflare Turnstile widget                                                                                        |
-| `TURNSTILE_SECRET_KEY`           | No           | When set, submissions without a valid token are rejected                                                                     |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | No           | Shows the Cloudflare Turnstile widget on contact and Ask                                                                     |
+| `TURNSTILE_SECRET_KEY`           | No           | When set, contact and Ask reject a missing or bad token                                                                      |
+| `AI_PROVIDER`                    | No           | Label for the Ask model. Default `openai`                                                                                    |
+| `AI_API_KEY`                     | To generate  | When empty, Ask returns BM25 passages and does not generate                                                                  |
+| `AI_BASE_URL`                    | No           | OpenAI-compatible base. Default `https://api.openai.com/v1`                                                                  |
+| `AI_MODEL`                       | No           | Default `gpt-4o-mini`                                                                                                        |
+| `ASK_MONTHLY_BUDGET`             | No           | Generated answers per calendar month. Default 200. Passage-only answers do not count                                         |
+| `UPSTASH_REDIS_REST_URL`         | No           | Durable Ask rate limit and budget. In-memory fallback when unset                                                             |
+| `UPSTASH_REDIS_REST_TOKEN`       | No           | Token for that Upstash database                                                                                              |
+| `KV_REST_API_URL`                | No           | Vercel KV, used when the Upstash pair is empty                                                                               |
+| `KV_REST_API_TOKEN`              | No           | Token for Vercel KV                                                                                                          |
 
-Rate limiting is an in-memory window of 5 messages per 10 minutes per address. On Vercel each instance counts on its own. A honeypot field drops obvious bots.
+Contact rate limiting is an in-memory window of 5 messages per 10 minutes per address. Ask allows 8 questions per 10 minutes, stored in Upstash or Vercel KV when configured, otherwise in memory. A honeypot field drops obvious bots. Questions are limited to 400 characters.
 
 ## Deploy on Vercel
 
@@ -112,8 +92,8 @@ Rate limiting is an in-memory window of 5 messages per 10 minutes per address. O
 - **Walgreens.** Employer, title, dates, team, decisions, and any metric.
 - **Agilisium.** Product name, client, team, the real architecture, decisions, and any metric. The diagram is an illustration of the named stack.
 - **Adobe IDB.** Team size, sync design, and any metric. Cordova is only hinted at by an old filename.
-- **Content protection and detection workspace.** No public URL was on file, so those rows are not linked. Dates and employers are unknown.
-- **Testimonials.** The cards are placeholders. The previous site had quotes attributed to Nishant Pitha (Adobe Experience Platform) and Marco Pileri (Intellidesign). They were not carried onto the page because this version asked for marked placeholders. The Adobe case study cites them only as source notes for the role.
+- **Content protection and detection workspace.** RFC-0004 and RFC-0005. No client, employer, date, decision, or metric.
+- **Testimonials.** Not on the page. Older quotes attributed to Nishant Pitha and Marco Pileri are cited only as source notes on the Adobe RFC.
 - **Freelance availability.** The services sheet is sample copy. `[availability TBD]`.
 - **Organizations that were logos only.** IBM, Accenture, and City of Westminster appeared on an older logo strip with no described engagement, so they are not listed as clients.
 - **Portrait.** `src/assets/vinoth.png` is the photo from the previous site. It has a black background and is framed as a small figure.
@@ -122,14 +102,16 @@ Case studies must not grow invented numbers. Keep the `[metric TBD]` marks until
 
 ## Routes
 
-- `/` cover sheet
-- `/work` register
-- `/work/walgreens-ecommerce`
-- `/work/adobe-interactive-demo-builder`
-- `/work/agilisium-retrieval`
+- `/` three lenses and Ask
+- `/hire` recruiter view and job-description match
+- `/build` sample services and contact
+- `/read` design-note library
+- `/read/walgreens-ecommerce`, `/read/adobe-interactive-demo-builder`, `/read/agilisium-retrieval`, `/read/content-protection`, `/read/detection-workspace`
+- `/ask`
+- `/work` and `/work/:slug` redirect to the library
 - `/privacy`, `/terms`
 - `/resume.pdf`
-- `POST /api/contact`
+- `POST /api/contact`, `POST /api/ask`
 
 ## License
 

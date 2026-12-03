@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    return [
+      { source: '/work', destination: '/read', permanent: false },
+      { source: '/work/:slug', destination: '/read/:slug', permanent: false },
+    ]
+  },
   async headers() {
     return [
       {

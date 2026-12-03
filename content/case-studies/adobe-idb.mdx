@@ -1,58 +1,94 @@
 ---
-title: Adobe Interactive Demo Builder
+rfc: RFC-0002
+title: One demo, three playback surfaces
 slug: adobe-interactive-demo-builder
+status: implemented
+domain: Product tooling
 client: Adobe
-summary: Authoring tool, mobile trigger app, and Chrome extension for interactive Adobe product demos, including simulation on a potential customer’s live site. Built across 2019, 2020, and 2021.
+summary: Authoring tool, mobile trigger app, and Chrome extension for interactive Adobe product demos, including simulation on a potential customer’s live site. Built across 2019, 2020, and 2021 at Intellidesign.
 role: Fullstack Developer at Intellidesign
+team: Marco Pileri, founder of Intellidesign, is named as the person Vinoth worked for. Headcount is not recorded. [team size TBD]
 period: 2019–2021
 employer: Intellidesign
 stack:
   - Web application
   - Mobile companion
   - Chrome extension
-order: 2
 diagram: idb
+order: 2
+notes:
+  - kind: Decision
+    text: The notes support one demo definition played in a builder, a mobile app, and a Chrome extension on a live site. Why that shape won is not recorded. [decision TBD]
+  - kind: Trade-off
+    text: '[trade-off TBD]. The extension is called the core of IDB. The cost of running it on a customer site is not written down.'
+  - kind: Leadership
+    text: Marco Pileri, founder of Intellidesign, is named in the source notes. Nishant Pitha at Adobe Experience Platform is quoted there as saying the engagement ran about two years.
 ---
 
-## Role
+## Context
 
 The project notes call this Interactive Demo Builder, developed for Adobe in 2019, 2020, and 2021. It is a tool that lets Adobe create interactive demos of their products.
 
-Vinoth’s experience record lists Fullstack Developer at Intellidesign from 2019, with JavaScript and Node.js. The same repository’s earlier testimonial text, from Marco Pileri, founder of Intellidesign, says Vinoth worked for him on Interactive Demo Builder for Adobe Inc. A second note, attributed to Nishant Pitha at Adobe Experience Platform, says the engagement at Intellidesign ran for about two years. Those notes are the source for the role. They are not reprinted as live testimonials on this site.
+Vinoth’s experience record lists Fullstack Developer at Intellidesign from 2019, with JavaScript and Node.js. The same repository’s earlier testimonial text, from Marco Pileri, says Vinoth worked for him on Interactive Demo Builder for Adobe Inc. A note attributed to Nishant Pitha at Adobe Experience Platform says the engagement ran for about two years. Those notes are the source for the role. They are not reprinted as live testimonials.
 
-## Team
+## Problem
 
-The notes name Marco Pileri as the founder Vinoth worked for on this project. They do not record headcount or the rest of the team.
+Adobe needed interactive product demos, including a way for partners to show platform capabilities on a potential customer’s own site. That is what the notes say the tools were for.
 
-<Placeholder>[team size TBD]</Placeholder>
+## Goals
+
+Read from the project descriptions:
+
+- Author interactive demos, including for Adobe Experience Platform.
+- Let a customer see a demo on a mobile companion, with real-time synchronization mentioned in the later write-up.
+- Let Adobe partners simulate platform capabilities on a live customer website. The notes call the Chrome extension the core of IDB.
+
+## Non-goals
+
+<Placeholder>Non-goals are not recorded. [detail TBD]</Placeholder>
+
+## Decision
+
+What the notes establish:
+
+1. One demo definition, authored in the builder.
+2. A mobile app for playback away from the authoring desk.
+3. A Chrome extension that runs against a customer’s live site.
+
+How sync worked, and what was rejected, are not written down.
+
+<Placeholder>
+  [decision TBD] for the internal record: data model, sync mechanism, and how the extension stayed
+  isolated from the host page.
+</Placeholder>
+
+## Alternatives considered
+
+<Placeholder>The notes do not name options that were rejected. [decision TBD]</Placeholder>
+
+The mobile asset in the repository is named `cordova-adobe`. The written description says “mobile companion” and does not name the framework, so Cordova is a filename hint, not a confirmed choice.
+
+## Trade-offs
+
+<Placeholder>[trade-off TBD]</Placeholder>
 
 ## Architecture
 
-Three surfaces are described, and the figure draws them as one system:
+<Architecture />
 
-- **Interactive Demo Builder**, a web app for creating the demos and showing Adobe Experience Platform capabilities.
-- **IDB Trigger Application**, a mobile companion so a customer can see the demo, with real-time synchronization called out in the later write-up.
-- **IDB Chrome extension**, described as the core of IDB. It lets Adobe partners simulate Adobe Platform capabilities on the live website of a potential customer.
+## Rollout
 
-The mobile asset in the repository is named `cordova-adobe`. The written description says “mobile companion” and does not name the framework, so Cordova is a filename hint, not a confirmed decision.
+The notes date the work to 2019, 2020, and 2021. They do not describe a rollout plan.
 
-## Key decisions
+<Placeholder>[detail TBD]</Placeholder>
 
-The notes support three product decisions, visible from the outside:
-
-1. One demo definition, authored in the builder, rather than a separate story for each surface.
-2. A mobile app for playback away from the authoring desk, with synchronization mentioned.
-3. A Chrome extension that runs against a customer’s live site, which the notes call the core of the system, rather than a sandbox only.
-
-How sync was implemented, why the extension was the core, and what was rejected are not written down.
+## Outcomes
 
 <Placeholder>
-  [decision TBD] for the internal engineering record: data model, sync mechanism, and how the
-  extension stayed isolated from the host page.
+  [metric TBD]. The source notes describe the quality of the work in general terms and do not give a
+  number.
 </Placeholder>
 
-## Results
+## Lessons
 
-<Metric label="Demos shipped, partners, or time saved" value="[metric TBD]" />
-
-The source notes describe the quality of the work in general terms and do not give a number.
+<Placeholder>[lesson TBD]</Placeholder>

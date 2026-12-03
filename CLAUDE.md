@@ -2,16 +2,19 @@
 
 ## Project overview
 
-Portfolio for Vinoth Periyasamy, senior software engineer. Next.js App Router, TypeScript, Tailwind CSS v4. The default theme is Drafting Table (paper and midnight ink). Two alternate themes, Field Ledger and Signal Bench, are previewable with `?theme=`.
+Portfolio for Vinoth Periyasamy, senior software engineer. Next.js App Router, TypeScript, Tailwind CSS v4. One theme: Drafting Table (paper and midnight ink), with a plain view.
+
+The home page offers three paths: `/hire`, `/build`, and `/read`. Design notes are MDX RFCs. Ask (`/ask` and the home) answers only from those notes.
 
 ## Tech stack
 
 - **Framework:** Next.js (App Router) and React 19
 - **Language:** TypeScript, strict
 - **Styling:** Tailwind CSS v4, design tokens as CSS variables
-- **Content:** MDX case studies in `content/case-studies`
-- **Fonts:** self-hosted with `next/font` (Fraunces, Instrument Sans, JetBrains Mono by default)
+- **Content:** MDX in `content/case-studies`
+- **Fonts:** self-hosted with `next/font` (Fraunces, Instrument Sans, JetBrains Mono)
 - **Mail:** Resend, via `app/api/contact`
+- **Ask:** BM25 in `lib/ask`, optional OpenAI-compatible generation
 
 ## Commands
 
@@ -27,11 +30,11 @@ npm run format
 
 ## Content
 
-Career facts, projects, and skills live in `lib/profile.ts` and the MDX case studies. Do not invent metrics. Unknowns stay marked `[metric TBD]` or similar.
+Career facts, projects, and skills live in `lib/profile.ts` and the MDX notes. Do not invent metrics, decisions, or team sizes. Unknowns stay marked `[metric TBD]`, `[decision TBD]`, or similar.
 
-## Themes
+## Theme
 
-Tokens are in `app/globals.css` under `[data-theme]`. Drafting Table is the default. Do not introduce a dark-indigo glass look.
+Tokens are in `app/globals.css`. Light and dark only. Do not add a second palette or a dark-indigo glass look.
 
 ## Tooling
 

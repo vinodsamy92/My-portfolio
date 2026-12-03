@@ -124,7 +124,7 @@ export const workingSteps = [
   {
     number: '01',
     title: 'Write the scope',
-    text: 'What is in, what is out, and how we will know it is done, before the build starts.',
+    text: 'What is in, what is out, and how we will know it is done, before the work starts.',
   },
   {
     number: '02',

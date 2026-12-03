@@ -4,12 +4,14 @@ import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
-  const staticRoutes = ['', '/work', '/privacy', '/terms'].map((path) => ({
-    url: `${SITE_URL}${path || '/'}`,
-    lastModified: now,
-  }))
+  const staticRoutes = ['', '/hire', '/build', '/read', '/ask', '/privacy', '/terms'].map(
+    (path) => ({
+      url: `${SITE_URL}${path || '/'}`,
+      lastModified: now,
+    }),
+  )
   const studies = getCaseStudies().map((study) => ({
-    url: `${SITE_URL}/work/${study.slug}`,
+    url: `${SITE_URL}/read/${study.slug}`,
     lastModified: now,
   }))
   return [...staticRoutes, ...studies]

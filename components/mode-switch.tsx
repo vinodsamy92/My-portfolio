@@ -1,7 +1,6 @@
 'use client'
 
 import { setColorMode, useThemeState } from '@/components/theme-state'
-import { themes } from '@/lib/themes'
 
 export function CompactModeButton() {
   const state = useThemeState()
@@ -9,20 +8,8 @@ export function CompactModeButton() {
   return (
     <button type="button" className="btn" onClick={() => setColorMode(next)}>
       <span className="sr-only">Switch to </span>
-      <span className="when-light">
-        {themes.map((theme) => (
-          <span key={theme.id} className="mode-label" data-for-theme={theme.id}>
-            {theme.dark}
-          </span>
-        ))}
-      </span>
-      <span className="when-dark">
-        {themes.map((theme) => (
-          <span key={theme.id} className="mode-label" data-for-theme={theme.id}>
-            {theme.light}
-          </span>
-        ))}
-      </span>
+      <span className="when-light">Midnight ink</span>
+      <span className="when-dark">Paper</span>
     </button>
   )
 }
@@ -44,22 +31,14 @@ export function ModeSwitch() {
         aria-pressed={state.source === 'choice' && state.mode === 'light'}
         onClick={() => setColorMode('light')}
       >
-        {themes.map((theme) => (
-          <span key={theme.id} className="mode-label" data-for-theme={theme.id}>
-            {theme.light}
-          </span>
-        ))}
+        Paper
       </button>
       <button
         type="button"
         aria-pressed={state.source === 'choice' && state.mode === 'dark'}
         onClick={() => setColorMode('dark')}
       >
-        {themes.map((theme) => (
-          <span key={theme.id} className="mode-label" data-for-theme={theme.id}>
-            {theme.dark}
-          </span>
-        ))}
+        Midnight ink
       </button>
     </div>
   )

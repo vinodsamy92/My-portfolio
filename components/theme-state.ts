@@ -1,19 +1,16 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { isThemeId, type ThemeId } from '@/lib/themes'
 
 type Mode = 'light' | 'dark'
 type Source = 'system' | 'choice'
 
 export type ThemeSnapshot = {
-  theme: ThemeId
   mode: Mode
   source: Source
 }
 
 const SERVER_SNAPSHOT: ThemeSnapshot = {
-  theme: 'drafting',
   mode: 'light',
   source: 'system',
 }
@@ -22,8 +19,6 @@ let cacheKey = ''
 let cacheValue: ThemeSnapshot = SERVER_SNAPSHOT
 
 function readSnapshot(): ThemeSnapshot {
-  const themeAttr = document.documentElement.dataset.theme
-  const theme: ThemeId = isThemeId(themeAttr) ? themeAttr : 'drafting'
   const mode: Mode = document.documentElement.dataset.mode === 'dark' ? 'dark' : 'light'
   let source: Source = 'system'
   try {
@@ -32,20 +27,16 @@ function readSnapshot(): ThemeSnapshot {
   } catch {
     source = 'system'
   }
-  return { theme, mode, source }
+  return { mode, source }
 }
 
 function getSnapshot(): ThemeSnapshot {
   const next = readSnapshot()
-  const key = `${next.theme}|${next.mode}|${next.source}`
+  const key = `${next.mode}|${next.source}`
   if (key === cacheKey) return cacheValue
   cacheKey = key
   cacheValue = next
   return next
-}
-
-function getServerSnapshot(): ThemeSnapshot {
-  return SERVER_SNAPSHOT
 }
 
 function subscribe(callback: () => void) {
@@ -73,7 +64,7 @@ function subscribe(callback: () => void) {
 }
 
 export function useThemeState(): ThemeSnapshot {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+  return useSyncExternalStore(subscribe, getSnapshot, () => SERVER_SNAPSHOT)
 }
 
 function emit() {
@@ -101,18 +92,5 @@ export function setColorMode(next: Mode | 'system') {
     root.dataset.mode = next
     root.style.colorScheme = next
   }
-  emit()
-}
-
-export function setTheme(next: ThemeId) {
-  document.documentElement.dataset.theme = next
-  try {
-    localStorage.setItem('vp-theme', next)
-  } catch {
-    /* ignore */
-  }
-  const url = new URL(window.location.href)
-  url.searchParams.set('theme', next)
-  window.history.replaceState(null, '', url)
   emit()
 }

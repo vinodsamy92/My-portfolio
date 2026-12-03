@@ -4,21 +4,24 @@ import matter from 'gray-matter'
 import { z } from 'zod'
 
 const frontmatterSchema = z.object({
+  rfc: z.string(),
   title: z.string(),
   slug: z.string(),
+  status: z.enum(['implemented', 'recorded']),
+  domain: z.string(),
   client: z.string(),
   summary: z.string(),
   role: z.string(),
+  team: z.string(),
   period: z.string(),
   employer: z.string(),
   stack: z.array(z.string()).min(1),
-  diagram: z.enum(['walgreens', 'idb', 'rag']),
+  diagram: z.enum(['walgreens', 'idb', 'rag', 'protect', 'detect']),
   order: z.number().int(),
+  notes: z.array(z.object({ kind: z.string(), text: z.string() })).default([]),
 })
 
-export type CaseStudyFrontmatter = z.infer<typeof frontmatterSchema>
-
-export type CaseStudy = CaseStudyFrontmatter & {
+export type CaseStudy = z.infer<typeof frontmatterSchema> & {
   content: string
 }
 
